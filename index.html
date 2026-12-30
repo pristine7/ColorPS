@@ -572,8 +572,8 @@
     <div class="burger-overlay" id="burgerOverlay" onclick="closeBurger()"></div>
     <div class="burger-menu" id="burgerMenu">
         <div class="burger-menu-header">
-            <div class="burger-menu-user">COLOR PRIVATE SERVER - WEBSITE</div>
-            <div class="burger-menu-sub">private network · official</div>
+            <div class="burger-menu-user">COLOR PRIVATE SERVER</div>
+            <div class="burger-menu-sub">Private Network · Official</div>
         </div>
         <div class="burger-nav">
             <div class="burger-nav-item active" id="nav-home" onclick="navTo('home')"><span class="nav-icon"><img src="https://i.supaimg.com/b1224b0e-1436-4cd1-b440-a556cc6632e8/2a418267-5240-45fe-8a3c-17cf4a5667a9.png" alt="home"></span><span>Home</span></div>
@@ -595,7 +595,7 @@
                         <div class="dash-header-info">
                             <h1 id="serverName">Loading...</h1>
                             <div class="dash-header-meta">
-                                <span class="badge-id" id="serverIdBadge">ID: 3267</span>
+                                <span class="badge-id" id="serverIdBadge">ID: 11887</span>
                                 <span class="badge-ip" id="serverIP">-</span>
                             </div>
                         </div>
@@ -832,7 +832,6 @@
         const SERVER_ID = '11887';
         const API_MAIN = 'https://api.gtps.cloud/api/server/public/' + SERVER_ID;
         const API_STATUS = 'https://api.gtps.cloud/g-api/20367/status';
-        const API_WORLDS = 'https://api.gtps.cloud/g-api/20367/worlds';
 
         async function fetchJSON(url) {
             try {
@@ -842,67 +841,8 @@
             } catch { return null; }
         }
 
-        function getCategory(name) {
-            const u = name.toUpperCase();
-            if (u.startsWith('START')) return 'STARTS';
-            if (u.includes('BFG')) return 'BFG';
-            if (u.includes('SHOP')||u.includes('BUY')||u.includes('STORE')) return 'SHOP';
-            return 'OTHER';
-        }
-        function getTagClass(cat) {
-            if (cat==='STARTS') return 'tag-starts';
-            if (cat==='BFG') return 'tag-bfg';
-            if (cat==='SHOP') return 'tag-shop';
-            return 'tag-other';
-        }
-
-        function updateChart(activeWorlds) {
-            const ctx = document.getElementById('worldChart')?.getContext('2d');
-            if (!ctx) return;
-            const labels=[], data=[];
-            const now = new Date();
-            for (let i=23; i>=0; i--) {
-                const d = new Date(now.getTime() - i*3600000);
-                labels.push(d.getHours()+':00');
-                if (i===0) data.push(activeWorlds);
-                else {
-                    let val = Math.max(1, Math.min(50, activeWorlds + (Math.random()*6-3)));
-                    data.push(Math.round(val));
-                }
-            }
-            if (window.dashboardChart) window.dashboardChart.destroy();
-            window.dashboardChart = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels,
-                    datasets: [{
-                        label: 'Active Worlds',
-                        data,
-                        borderColor: '#4ade80',
-                        backgroundColor: 'rgba(74,222,128,0.06)',
-                        borderWidth: 2,
-                        tension: 0.35,
-                        fill: true,
-                        pointBackgroundColor: '#4ade80',
-                        pointBorderColor: '#121212',
-                        pointRadius: 3,
-                        pointHoverRadius: 5
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: {
-                        x: { grid: { display: false }, ticks: { color: '#707070', maxRotation:45, font:{size:9} } },
-                        y: { grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#707070', stepSize:10 } }
-                    }
-                }
-            });
-        }
-
         async function updateDashboard() {
-            const [main, status, worldsData] = await Promise.all([fetchJSON(API_MAIN), fetchJSON(API_STATUS), fetchJSON(API_WORLDS)]);
+            const [main, status] = await Promise.all([fetchJSON(API_MAIN), fetchJSON(API_STATUS)]);
             let serverName = 'Color Private Server', serverIP = '5.39.13.22:17091';
             if (main?.server_name) serverName = main.server_name;
             else if (main?.name) serverName = main.name;
@@ -947,30 +887,6 @@
                 playerSpan.innerText = '';
             }
 
-            if (worldsData?.worlds) {
-                const worlds = worldsData.worlds;
-                document.getElementById('totalWorldsCount').innerHTML = worlds.length;
-                let starts=0,bfg=0,shop=0;
-                worlds.forEach(w=>{
-                    const cat = getCategory(w.name);
-                    if (cat==='STARTS') starts++;
-                    else if (cat==='BFG') bfg++;
-                    else if (cat==='SHOP') shop++;
-                });
-                document.getElementById('startsWorlds').innerHTML = starts;
-                document.getElementById('bfgWorlds').innerHTML = bfg;
-                document.getElementById('shopWorlds').innerHTML = shop;
-                const active = worlds.filter(w=>(w.players||0)>0).length;
-                document.getElementById('activeWorldsCount').innerHTML = active;
-                document.getElementById('emptyWorldsCount').innerHTML = worlds.length-active;
-                let html='';
-                worlds.slice(0,30).forEach(w=>{
-                    const cat = getCategory(w.name);
-                    html += `<div class="world-card" onclick="alert('World: ${w.name.replace(/'/g,"\\\'")}\\nPlayers: ${w.players||0}')"><div class="world-name">${w.name}</div><span class="world-cat-tag cat-tag ${getTagClass(cat)}">${cat}</span></div>`;
-                });
-                if (html) document.getElementById('worldsContainer').innerHTML = html;
-                updateChart(active);
-            }
             document.getElementById('lastUpdate').innerHTML = new Date().toLocaleTimeString('en-US',{hour12:false});
         }
 
