@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <meta name="description" content="DrivePs - Growtopia Private Server dengan gameplay seru dan sistem yang stabil">
+    <meta name="description" content="ColorPS - Growtopia Private Server">
     <meta name="theme-color" content="#10b981">
     <title>DrivePs</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1889,7 +1889,7 @@
     <!-- Menu Overlay -->
     <div class="menu-overlay" id="menuOverlay">
         <div style="padding: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
-            <div style="font-size: 1.2rem; font-weight: 600; color: #10b981; margin-bottom: 10px;">DrivePs Menu</div>
+            <div style="font-size: 1.2rem; font-weight: 600; color: #10b981; margin-bottom: 10px;">ColorPS Menu</div>
             <div style="font-size: 0.9rem; color: #aaa;">Server Navigation</div>
         </div>
         
@@ -1935,7 +1935,7 @@
 
     <div class="container">
         <header class="header">
-            <h1 class="title">DrivePs</h1>
+            <h1 class="title">ColorPS</h1>
             <p class="subtitle">Rasakan pengalaman bermain di Growtopia private server dengan gameplay seru dan sistem yang stabil</p>
         </header>
         
@@ -2297,15 +2297,15 @@
         </section>
         
         <footer class="footer">
-            © 2025 DrivePs. All rights reserved.
-            <strong>https://dsc.gg/amuba</strong>
+            © 2026 ColorPS. All rights reserved.
+            <strong>https://discord.gg/TXHq4z2Qzn</strong>
         </footer>
     </div>
     
-    <textarea id="hostText" hidden>15.235.227.241 growtopia1.com
-15.235.227.241 growtopia2.com
-15.235.227.241 www.growtopia1.com
-15.235.227.241 www.growtopia2.com</textarea>
+    <textarea id="hostText" hidden>5.39.13.22 growtopia1.com
+5.39.13.22 growtopia2.com
+5.39.13.22 www.growtopia1.com
+5.39.13.22 www.growtopia2.com</textarea>
 
     <script>
         let currentGuide = 0;
@@ -2377,7 +2377,7 @@
         // Buy Role Function
         function buyRole(roleName, price) {
             const phoneNumber = "089669736515";
-            const message = `Halo admin DrivePs! Saya ingin membeli role ${roleName} seharga ${price}.`;
+            const message = `Halo admin ColorPS! Saya ingin membeli role ${roleName} seharga ${price}.`;
             const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
             
             window.open(whatsappURL, '_blank');
@@ -2420,7 +2420,7 @@
             const gif = document.getElementById('server-gif');
 
             try {
-                const res = await fetch('/api/ping');
+                const res = await fetch('https://api.gtps.cloud/api/server/public/11887');
                 const data = await res.json();
 
                 if (data.success && data.server.status === 'online') {
